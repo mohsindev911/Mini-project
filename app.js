@@ -19,7 +19,7 @@ app.post('/create', async (req,res) =>{
         email,
         image
     })
-  res.send(CreatedUser)
+  res.redirect('/read')
 })
 app.get('/read', async (req, res)=>{
     let users= await UserModel.find()
@@ -27,6 +27,15 @@ app.get('/read', async (req, res)=>{
 })
 app.get('/delete/:userid', async (req, res)=>{
   let deleted= await UserModel.findOneAndDelete({_id:req.params.userid})
+   res.redirect('/read')
+})
+app.get('/edit/:userid', async (req, res)=>{
+  let UpdatedUser= await UserModel.findOne({_id:req.params.userid})
+   res.render('update',{UpdatedUser})
+})
+app.post('/update/:userid', async (req, res)=>{
+    let {Name, email, image}=req.body;
+  let Updated= await UserModel.findOneAndUpdate({_id:req.params.userid},{Name, email, image},{new:true});
    res.redirect('/read')
 })
 app.listen(2000,function(err){

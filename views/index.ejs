@@ -3,23 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
+    <title>User Update</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <div class="main">
-        
-            <form action="/create" method="post">
-                <input type="text" placeholder="Enter name" name="Name"><br>
-                <input type="text" placeholder="Enter email" name="email"><br>
-                <input type="text" placeholder="enter image url" name="image"><br>
-                <input type="submit" value="Create User">
-            </form>
-        
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
+
+        <h1 class="text-2xl font-semibold text-gray-700 text-center mb-6">
+            Create User
+        </h1>
+
+        <form action="/create" method="post" class="space-y-4">
+
+            <input 
+                type="text" 
+                placeholder="Enter name"
+                name="Name"
+                
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+            >
+
+            <input 
+                type="text" 
+                placeholder="Enter email"
+                name="email"
+                
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+            >
+
+            <input 
+                type="text" 
+                placeholder="Enter image url"
+                name="image"
+                
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+            >
+
+            <input 
+                type="submit" value="Add Task"
+                class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-all">
+                
+        </form>
+
+        <div class="text-center mt-6">
+            <a href="/read" 
+               class="text-blue-600 hover:text-blue-800 font-medium underline">
+               View All Users →
+            </a>
+        </div>
     </div>
-<h1>
-     <a href="/read">Read Users:</a>
-</h1>
-   
+
 </body>
 </html>
