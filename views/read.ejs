@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+    <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">All Users</h1>
+
+    <div class="Users grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mx-auto max-w-6xl">
+
+      <% if(users.length > 0){ %>
+
+      <% users.forEach(function(val){ %>
+
+      <div class="user bg-white shadow-md rounded-xl overflow-hidden p-5 text-center transition hover:shadow-xl">
+        
+        <img src="<%= val.image %>" alt=""
+             class="w-32 h-32 object-cover rounded-full mx-auto border-4 border-indigo-500">
+
+        <h3 class="text-xl font-semibold text-gray-800 mt-4"><%= val.Name %></h3>
+        <h3 class="text-sm text-gray-500"><%= val.email %></h3>
+
+        <div class="buttons flex justify-center gap-3 mt-5">
+            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                Update
+            </button>
+            <input  type="submit" value="Delete" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                            
+        </div>
+      </div>
+
+      <% }) %>
+
+      <% } else { %>
+
+      <h2 class="text-2xl text-center text-gray-700 col-span-full">No User Here</h2>
+
+      <% } %>
+
+    </div>
+    
+</body>
+</html>
