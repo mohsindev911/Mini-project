@@ -26,11 +26,9 @@ app.get('/read', async (req, res)=>{
     res.render('read',{users})
 })
 app.get('/delete/:userid', async (req, res)=>{
-   await UserModel.findOneAndDelete(userid,req.params.CreatedUser)
+  let deleted= await UserModel.findOneAndDelete({_id:req.params.userid})
    res.redirect('/read')
 })
-
-
 app.listen(2000,function(err){
     if (err) console.log(err)
         else console.log("your server start at port 2000")

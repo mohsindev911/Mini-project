@@ -27,11 +27,12 @@
         <h3 class="text-sm text-gray-500"><%= val.email %></h3>
 
         <div class="buttons flex justify-center gap-3 mt-5">
-            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+            <a  href="/edit/<%= val.id %>">
                 Update
-            </button>
-            <input  type="submit" value="Delete" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
-                            
+            </a>
+                  <a  href="/delete/<%= val.id %>">
+                Delete
+            </a>          
         </div>
       </div>
 
